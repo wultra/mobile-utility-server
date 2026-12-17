@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removed ENV variable override for `spring.jpa.hibernate.ddl-auto` in `application.properties` [(#512)](https://github.com/wultra/mobile-utility-server/issues/512)
 - Changed Docker images to be based on the Wultra base image [(#538)](https://github.com/wultra/mobile-utility-server/issues/538)
 - Database migrations are no longer part of the application Docker image; they are now performed by a separate init Docker image [(#538)](https://github.com/wultra/mobile-utility-server/issues/538)
+- Updated the Docker base images to `jre-semeru-25-liquibase-4_10` and `jre-semeru-25_9` with glibc security fixes and the JVM DNS cache TTL set to 30 seconds
+- Updated the JDBC drivers bundled in the Docker images: PostgreSQL 42.7.15 and Oracle 23.26.4; the PostgreSQL `ssl` property now accepts only `true`, `false` or an empty value, see the migration guide
 
 ### Fixed
 
