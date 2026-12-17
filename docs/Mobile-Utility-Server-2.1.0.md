@@ -37,10 +37,11 @@ Mobile Utility Server has been migrated to Spring Boot 4 and Jackson 3.
 
 The Docker images bundle updated JDBC drivers:
 
-| Database   | Driver                             | Version |
-|------------|------------------------------------|---------|
-| PostgreSQL | `org.postgresql:postgresql`        | 42.7.15 |
-| Oracle     | `com.oracle.database.jdbc:ojdbc11` | 23.26.4 |
+| Database             | Driver                               | Version |
+|----------------------|--------------------------------------|---------|
+| PostgreSQL           | `org.postgresql:postgresql`          | 42.7.15 |
+| Microsoft SQL Server | `com.microsoft.sqlserver:mssql-jdbc` | 13.6.3  |
+| Oracle               | `com.oracle.database.jdbc:ojdbc11`   | 23.26.4 |
 
 
 #### PostgreSQL: `ssl` Connection Property
@@ -56,3 +57,8 @@ jdbc:postgresql://host:5432/db?sslmode=require
 ```
 
 URLs that already use `sslmode` are not affected.
+
+
+#### Microsoft SQL Server: `prepareMethod=none`
+
+This applies only if your JDBC URL sets `prepareMethod=none`; the default `prepexec` is not affected. With `prepareMethod=none`, `executeBatch()` now returns the real update counts instead of `1` for every successful entry, failures are reported as `BatchUpdateException` and batch entries returning a result set are rejected. Verify your batch operations if you use this setting.
