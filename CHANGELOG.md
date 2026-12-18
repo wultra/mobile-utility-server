@@ -5,7 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+
 ## [Unreleased]
+
+
+## [2.1.0] - 2026-12-17
 
 ### Changed
 
@@ -17,8 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated the Docker base images to `jre-semeru-25-liquibase-4_10` and `jre-semeru-25_9` with glibc security fixes and the JVM DNS cache TTL set to 30 seconds
 - Updated the JDBC drivers bundled in the Docker images: PostgreSQL 42.7.15, Microsoft SQL Server 13.6.3 and Oracle 23.26.4; the PostgreSQL `ssl` property now accepts only `true`, `false` or an empty value, see the migration guide
 
+
 ### Fixed
 
 - Fixed default logging silently dropping `kv()` structured log data [(#545)](https://github.com/wultra/mobile-utility-server/issues/545)
 
-[unreleased]: https://github.com/wultra/mobile-utility-server/compare/2.0.0...HEAD
+[unreleased]: https://github.com/wultra/mobile-utility-server/compare/2.1.0...HEAD
+[2.1.0]: https://github.com/wultra/mobile-utility-server/compare/2.0.0...2.1.0
